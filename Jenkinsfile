@@ -1,6 +1,6 @@
 pipeline {
     agent any
-    options { disableConcurrentBuilds() }
+    options { skipDefaultCheckout(true); timestamps(); disableConcurrentBuilds() }
     environment {
         PROJECT_NAME = "${env.JOB_NAME}"
         BACKUPDIR = "${env.BACKUPSPACE}/${env.PROJECT_NAME}"
