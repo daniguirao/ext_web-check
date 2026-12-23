@@ -1,8 +1,20 @@
-version: '3.8'
 services:
   ext_web-check:
     build: .
     ports:
-      - 32111:32111
+      - "32111:32111"
     container_name: ext_web-check
+    env_file:
+      - path: ${EXT_WEB_CHECK_ENV_FILE:-/code/service_env/ext_web-check.env}
+        required: false
+    networks: [servi2-net]
     restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "python", "/tests/tests.py", "--health"]
+      timeout: 5s
+      interval: 30s
+      retries: 3
+networks:
+  servi2-net:
+    external: true
+    name: ${DOCKER_SHARED_NETWORK:-servi2-net}

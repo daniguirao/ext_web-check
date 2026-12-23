@@ -2,4 +2,3 @@ flask
 requests
 netifaces
 speedtest-cli
-requests
